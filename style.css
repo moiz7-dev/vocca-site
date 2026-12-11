@@ -1,0 +1,28 @@
+:root{--bg:#FBF7F1;--surface:#fff;--border:#E4DACB;--text:#2A2433;--muted:#6B6475;--accent:#0F7F76;--accent-hover:#0B6A62;--max:860px}
+@media (prefers-color-scheme:dark){:root{--bg:#17141C;--surface:#221E29;--border:#3A3445;--text:#F3EEF7;--muted:#B3ABBF;--accent:#4FD1C1;--accent-hover:#72E0D2}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Segoe UI",system-ui,-apple-system,sans-serif}
+a{color:var(--accent)}a:hover{color:var(--accent-hover)}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+header{border-bottom:1px solid var(--border)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;color:var(--text);text-decoration:none}
+.brand img{width:32px;height:32px}
+nav a{margin-left:20px;color:var(--muted);text-decoration:none;font-size:15px}nav a:hover{color:var(--accent)}
+.hero{padding:64px 0 40px}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.15;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:24px;margin:40px 0 12px}
+.lead{font-size:19px;color:var(--muted);max-width:640px}
+.btn{display:inline-block;padding:12px 22px;border-radius:12px;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;border:0}
+.btn:hover{background:var(--accent-hover);color:var(--bg)}
+.btn.off{opacity:.55;pointer-events:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.note{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:16px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--muted);font-size:15px}
+.price{font-size:40px;font-weight:700}.price small{font-size:16px;font-weight:400;color:var(--muted)}
+.legal{padding:48px 0 72px}.legal p,.legal li{color:var(--muted)}.legal li{margin:6px 0}
+.short{border-left:4px solid var(--accent);background:var(--surface);padding:12px 16px;border-radius:0 12px 12px 0}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px}
+footer a{margin-right:16px}
