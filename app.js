@@ -369,3 +369,65 @@
   requestAnimationFrame(frame);
   addEventListener('resize', () => { lastY = -1; activeLink = null; });
 })();
+
+/* Launch promo: mystery gift box (separate IIFE, runs after app.js has created Vo mascots). */
+(() => {
+  const box = document.getElementById('surprise');
+  if (!box) return;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const code = box.querySelector('#promoCode');
+  const text = code.textContent.trim();
+  const KEY = 'vocca-surprise-open';
+  code.innerHTML = [...text].map((c, i) => '<span style="--i:' + i + '">' + c + '</span>').join('');
+  const pop = box.querySelector('.vo-pop');
+  const confetti = box.querySelector('.confetti');
+  const colors = ['#F6B94A', '#5FD8C8', '#F28C6B', '#0F7F76', '#F6F2FA'];
+
+  function burst() {
+    if (reduced) return;
+    for (let i = 0; i < 28; i++) {
+      const p = document.createElement('i');
+      const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 110;
+      p.style.setProperty('--x', (Math.cos(a) * d).toFixed(1) + 'px');
+      p.style.setProperty('--y', (Math.sin(a) * d - 60).toFixed(1) + 'px');
+      p.style.setProperty('--r', (Math.random() * 720 - 360).toFixed(0) + 'deg');
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 120).toFixed(0) + 'ms';
+      confetti.appendChild(p);
+    }
+    setTimeout(() => { confetti.innerHTML = ''; }, 1600);
+  }
+
+  function open(instant) {
+    if (instant || reduced) box.classList.add('instant');
+    box.classList.add('open');
+    if (!instant) burst();
+    const vo = pop && pop._vo;
+    if (vo && !instant) setTimeout(() => { vo.set('speaking'); setTimeout(() => vo.set('idle'), 1600); vo.wave(); }, 600);
+    if (instant) requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('instant')));
+    try { localStorage.setItem(KEY, '1'); } catch (e) { /* storage blocked: fine */ }
+  }
+
+  let seen = false;
+  try { seen = localStorage.getItem(KEY) === '1'; } catch (e) { /* ignore */ }
+  if (seen) open(true);
+  box.querySelector('.s-open').addEventListener('click', () => {
+    open(false);
+    setTimeout(() => box.querySelector('.copy-btn').focus({ preventScroll: true }), 700);
+  });
+
+  const btn = box.querySelector('.copy-btn');
+  const status = box.querySelector('#copyStatus');
+  btn.addEventListener('click', async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(code);
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+    }
+    btn.textContent = ok ? 'Copied!' : 'Press Ctrl+C';
+    btn.classList.toggle('done', ok);
+    status.textContent = ok ? 'Code copied' : 'Code selected, press Ctrl+C to copy';
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('done'); }, 1800);
+  });
+})();

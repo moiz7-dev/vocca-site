@@ -6,11 +6,12 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('nojs-fail')},3000)</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
+<div class="promo-bar"><div class="wrap"><svg class="gift-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 6 3 6 6s4 1 6 1zM12 7c2-4 6-4 6-1s-4 1-6 1z"/></svg><span><strong>Launch surprise:</strong> a mystery gift for the first 100 users.</span><a href="index.html#surprise">Reveal it</a></div></div>
 <header class="site"><div class="bar">
 <a class="brand" href="index.html"><img src="logo.png" alt="">Vocca</a>
 <nav class="main" id="nav" aria-label="Main"><span class="ind" aria-hidden="true"></span><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#privacy">Privacy</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav>
@@ -103,7 +104,25 @@
 <li style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>One code works on one PC</li>
 </ul>
 <a class="btn mag dl" href="https://github.com/moiz7-dev/vocca-site/releases/download/v0.2.0/Vocca_0.2.0_x64-setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3.2l7.3-1v7H1zM9.3 2L19 .6V9H9.3zM1 10.1h7.3v6.9L1 16zM9.3 10.1H19v8.4l-9.7-1.4z"/></svg>Start free trial</a>
+<p class="promo-line"><a href="#surprise"><svg class="gift-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 6 3 6 6s4 1 6 1zM12 7c2-4 6-4 6-1s-4 1-6 1z"/></svg>First 100 users get a mystery surprise with code <b>VOCCALAUNCH100</b></a></p>
 <p class="note" style="margin-top:18px">Refund within 24 hours of purchase, no questions asked. See the <a href="refund.html">Refund Policy</a>.</p>
+</div>
+<div class="surprise" id="surprise" data-reveal="scale">
+<div class="gift" aria-hidden="true">
+<svg viewBox="0 0 120 120"><g class="g-box"><rect class="box" x="20" y="52" width="80" height="58" rx="10"/><rect class="rib" x="54" y="52" width="12" height="58"/></g><g class="g-lid"><rect class="box lid" x="14" y="38" width="92" height="18" rx="8"/><rect class="rib" x="54" y="38" width="12" height="18"/><path class="bow" d="M60 38C52 22 34 22 38 34c3 8 22 4 22 4zM60 38c8-16 26-16 22-4-3 8-22 4-22 4z"/></g></svg>
+<span class="qmark">?</span>
+<div class="vo-pop" data-vo="idle"></div>
+<div class="confetti"></div>
+</div>
+<div class="s-copy">
+<span class="eyebrow">First 100 users</span>
+<h3>Mystery surprise</h3>
+<p class="s-closed">For the first 100 users only. Open the box to get your code.</p>
+<button class="btn s-open" type="button">Open the box</button>
+<div class="code-slab"><code id="promoCode">VOCCALAUNCH100</code><button class="copy-btn" type="button" aria-label="Copy code VOCCALAUNCH100">Copy</button></div>
+<p class="note s-hint">Enter this code at checkout when you buy Vocca. Your surprise shows up there.</p>
+<span class="sr" role="status" id="copyStatus"></span>
+</div>
 </div>
 </div></section>
 
@@ -115,11 +134,13 @@
 <div data-reveal style="--i:2"><details><summary>Do I need a Gemini key?<i></i></summary><div class="ans"><p>Yes, your own free Google Gemini key. You paste it once in Settings and it is stored encrypted on your PC.</p></div></details></div>
 <div data-reveal style="--i:3"><details><summary>How many PCs can I use one license on?<i></i></summary><div class="ans"><p>One code works on one PC.</p></div></details></div>
 <div data-reveal style="--i:4"><details><summary>Can I get a refund?<i></i></summary><div class="ans"><p>Yes, within 24 hours of purchase, no questions asked. See the <a href="refund.html">Refund Policy</a>.</p></div></details></div>
+<div data-reveal style="--i:5"><details><summary>What is the launch surprise?<i></i></summary><div class="ans"><p>The first 100 users get a mystery surprise. Use code <b>VOCCALAUNCH100</b> at checkout to see it.</p></div></details></div>
 </div></div></section>
 
 <section class="cta"><div class="wrap"><div class="cta-panel" data-reveal="scale">
 <span class="blob a"></span><span class="blob b"></span>
 <div class="vo-box" data-vo="idle" id="ctaVo" style="width:110px;height:110px;margin:0 auto"></div>
+<a class="chip" href="#surprise"><svg class="gift-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C10 3 6 3 6 6s4 1 6 1zM12 7c2-4 6-4 6-1s-4 1-6 1z"/></svg>First 100 users: mystery surprise inside</a>
 <h2>Ready to talk to your PC?</h2>
 <p>Windows 10 and 11. Free 3-day trial, no card needed to start.</p>
 <div class="row"><a class="btn mag dl" href="https://github.com/moiz7-dev/vocca-site/releases/download/v0.2.0/Vocca_0.2.0_x64-setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3.2l7.3-1v7H1zM9.3 2L19 .6V9H9.3zM1 10.1h7.3v6.9L1 16zM9.3 10.1H19v8.4l-9.7-1.4z"/></svg>Download for Windows (13 MB)</a></div>
@@ -129,5 +150,5 @@
 <footer class="site"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Vocca</a>
 <div class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refund.html">Refund Policy</a><a href="mailto:moizratlamwala78652@gmail.com">Contact</a></div>
 <p>&copy; 2026 Vocca. Payments are handled by Dodo Payments, our reseller and Merchant of Record.</p></div></footer>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body></html>
