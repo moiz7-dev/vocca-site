@@ -1,27 +1,133 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vocca - a voice assistant for Windows</title><meta name="description" content="Talk to your PC. Vocca opens apps, searches the web, types for you and more. 3-day free trial, then Rs 199 once.">
-<link rel="icon" href="favicon.ico"><link rel="stylesheet" href="style.css?v=5"></head><body>
-<header><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Vocca</a>
-<nav><a href="index.html#features">Features</a><a href="index.html#pricing">Pricing</a><a href="privacy.html">Privacy</a><a href="refund.html">Refunds</a></nav></div></header>
-<main class="wrap">
-<section class="hero"><h1>Talk to your PC.<br>Vocca does the rest.</h1>
-<p class="lead">Vocca is a voice assistant for Windows. Hold a key, say what you want, and it opens apps, finds files, searches the web, types for you and answers your questions.</p>
-<div class="row"><a class="btn dl" href="https://github.com/moiz7-dev/vocca-site/releases/download/v0.2.0/Vocca_0.2.0_x64-setup.exe">Download for Windows (13 MB)</a><span class="ms-badge" tabindex="0" role="img" aria-label="Get it from Microsoft: coming soon" data-tip="Coming soon"><img class="bn44" src="https://developer.microsoft.com/en-us/store/badges/images/English_get-it-from-MS.png" alt="Get it from Microsoft" width="160" height="60"></span></div>
-<p class="note">Windows 10 and 11. Free 3-day trial, no card needed to start.</p></section>
-<section id="features"><h2>What it does</h2><div class="grid">
-<div class="card"><h3>Hold a key, speak</h3><p>Press your Talk key, ask, and Vocca answers out loud. Press it again to interrupt at any time.</p></div>
-<div class="card"><h3>Controls your PC</h3><p>Opens and moves apps, searches the web, finds files, clicks and types in other windows, step by step.</p></div>
-<div class="card"><h3>Dictate anywhere</h3><p>Speak and your words are typed into any app. Optional clean-up styles and a Write mode for longer text.</p></div>
-<div class="card"><h3>Notes, to-dos, reminders</h3><p>Say it and it is saved on your PC. Reminders pop up on screen and as a Windows notification.</p></div>
-<div class="card"><h3>"Hey Vocca" (optional)</h3><p>Hands-free wake phrase, off by default. Detection runs on your PC; nothing is sent until you speak a question.</p></div>
-<div class="card"><h3>You stay in charge</h3><p>Risky actions ask first, deletes go to the Recycle Bin, and secure windows such as password prompts are never touched.</p></div>
+<title>Vocca - a voice assistant for Windows</title>
+<meta name="description" content="Talk to your PC. Vocca opens apps, searches the web, types for you and more. 3-day free trial, then Rs 199 once.">
+<meta name="theme-color" content="#FBF7F1" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#17141C" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.ico">
+<link rel="preload" href="fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/nunito-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=6">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('nojs-fail')},3000)</script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<header class="site"><div class="bar">
+<a class="brand" href="index.html"><img src="logo.png" alt="">Vocca</a>
+<nav class="main" id="nav" aria-label="Main"><span class="ind" aria-hidden="true"></span><a href="index.html#how">How it works</a><a href="index.html#features">Features</a><a href="index.html#privacy">Privacy</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQ</a></nav>
+<a class="btn sm" href="https://github.com/moiz7-dev/vocca-site/releases/download/v0.2.0/Vocca_0.2.0_x64-setup.exe">Download</a>
+<button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top"><div class="wrap">
+<div class="copy">
+<span class="eyebrow fadein" style="--i:0">Voice assistant for Windows</span>
+<h1><span class="w" style="--i:0"><span>Talk</span></span> <span class="w" style="--i:1"><span>to</span></span> <span class="w" style="--i:2"><span>your</span></span> <span class="w" style="--i:3"><span>PC.</span></span><br><span class="grad"><span class="w" style="--i:4"><span>Vocca</span></span> <span class="w" style="--i:5"><span>does</span></span> <span class="w" style="--i:6"><span>the</span></span> <span class="w" style="--i:7"><span>rest.</span></span></span>
+<svg class="uline" viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 9 C 70 2, 150 2, 220 7 S 330 10, 356 4"/></svg></h1>
+<p class="lead fadein" style="--i:1">Vocca is a voice assistant for Windows. Hold a key, say what you want, and it opens apps, finds files, searches the web, types for you and answers your questions.</p>
+<div class="row fadein" style="--i:2"><a class="btn mag dl" href="https://github.com/moiz7-dev/vocca-site/releases/download/v0.2.0/Vocca_0.2.0_x64-setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3.2l7.3-1v7H1zM9.3 2L19 .6V9H9.3zM1 10.1h7.3v6.9L1 16zM9.3 10.1H19v8.4l-9.7-1.4z"/></svg>Download for Windows (13 MB)</a><span class="ms-badge" tabindex="0" role="img" aria-label="Get it from Microsoft: coming soon" data-tip="Coming soon"><img class="bn44" src="https://developer.microsoft.com/en-us/store/badges/images/English_get-it-from-MS.png" alt="Get it from Microsoft" width="160" height="60"></span></div>
+<p class="note fadein" style="--i:3">Windows 10 and 11. Free 3-day trial, no card needed to start.</p>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="blobs" data-par="22"><span class="blob a"></span><span class="blob b"></span></div>
+<div class="pill-wrap" data-par="12"><div class="pill" id="heroPill" data-s="rest"></div></div>
+<div class="vo-wrap" data-par="8"><div class="rings"><i></i><i></i><i></i></div><div class="vo-in" style="width:100%;height:100%"><div id="heroVo" data-vo="idle" style="width:100%;height:100%"></div></div></div>
+<div class="say" id="heroSay"></div>
+</div>
+<p class="sr">Animated demo: the Vocca Pill listens to a spoken request, thinks, carries it out and answers out loud.</p>
+</div><div class="scrollhint" aria-hidden="true"></div></section>
+
+<section class="how" id="how" data-step="0"><div class="sticky"><div class="wrap two">
+<div class="steps">
+<span class="eyebrow">How it works</span>
+<h2>Three steps. That is it.</h2>
+<ol class="step-list">
+<li class="step on"><span class="num">1</span><div><h3>Hold your Talk key</h3><p>Press your Talk key and Vocca starts listening. Press it again to interrupt at any time.</p></div></li>
+<li class="step"><span class="num">2</span><div><h3>Say what you want</h3><p>Open an app, search the web, find a file, save a note or just ask a question.</p></div></li>
+<li class="step"><span class="num">3</span><div><h3>Vocca does it</h3><p>It works step by step and answers out loud. Risky actions ask you first.</p></div></li>
+</ol>
+<div class="pbar" aria-hidden="true"><i></i></div>
+</div>
+<div class="viz" aria-hidden="true">
+<div class="layer l0"><div class="keycap">Talk</div><div class="keyhint">Hold to speak</div></div>
+<div class="layer l1"><div class="vo-box" data-vo="listening"></div><div class="pill sm" id="howPill" data-s="listening"></div></div>
+<div class="layer l2"><div class="mini-win"><b><i></i><i></i><i></i></b><p>Notepad is open and ready.</p></div><div class="pill sm" id="howPill2" data-s="done"></div></div>
+</div>
+</div></div></section>
+
+<section id="features"><div class="wrap">
+<div class="center" data-reveal><span class="eyebrow">What it does</span><h2>Everything by voice</h2><p class="lead">Calm, quick and always under your control.</p></div>
+<div class="grid">
+<div class="cell" data-reveal style="--i:0"><article class="card" data-loop><div class="ico"><svg class="i-key" viewBox="0 0 40 40" aria-hidden="true"><rect class="s" x="4" y="22" width="32" height="12" rx="4"/><g class="cap"><rect class="f" x="9" y="8" width="22" height="16" rx="5"/><path class="s" d="M16 16h8"/></g></svg></div><h3>Hold a key, speak</h3><p>Press your Talk key, ask, and Vocca answers out loud. Press it again to interrupt at any time.</p></article></div>
+<div class="cell" data-reveal style="--i:1"><article class="card" data-loop><div class="ico"><svg class="i-win" viewBox="0 0 40 40" aria-hidden="true"><rect class="s" x="4" y="8" width="32" height="24" rx="5"/><path class="s" d="M4 15h32"/><g class="pop"><rect class="f" x="13" y="19" width="14" height="8" rx="2"/></g></svg></div><h3>Controls your PC</h3><p>Opens and moves apps, searches the web, finds files, clicks and types in other windows, step by step.</p></article></div>
+<div class="cell" data-reveal style="--i:2"><article class="card" data-loop><div class="ico"><svg class="i-type" viewBox="0 0 40 40" aria-hidden="true"><rect class="s" x="4" y="6" width="32" height="28" rx="5"/><path class="s ln" d="M10 15h18"/><path class="s ln ln2" d="M10 22h11"/><rect class="f caret" x="24" y="18" width="3" height="8" rx="1"/></svg></div><h3>Dictate anywhere</h3><p>Speak and your words are typed into any app. Optional clean-up styles and a Write mode for longer text.</p></article></div>
+<div class="cell" data-reveal style="--i:3"><article class="card" data-loop><div class="ico"><svg class="i-bell" viewBox="0 0 40 40" aria-hidden="true"><g class="bell"><path class="f" d="M20 6c-6 0-9 4-9 10v6l-3 4h24l-3-4v-6c0-6-3-10-9-10z"/></g><path class="s" d="M16 32a4 4 0 0 0 8 0"/></svg></div><h3>Notes, to-dos, reminders</h3><p>Say it and it is saved on your PC. Reminders pop up on screen and as a Windows notification.</p></article></div>
+<div class="cell" data-reveal style="--i:4"><article class="card" data-loop><div class="ico"><svg class="i-wake" viewBox="0 0 40 40" aria-hidden="true"><rect class="f" x="16" y="7" width="8" height="15" rx="4"/><path class="s" d="M12 19a8 8 0 0 0 16 0M20 27v7"/><path class="s arc" d="M6 14c-2 4-2 8 0 12"/><path class="s arc arc2" d="M34 14c2 4 2 8 0 12"/></svg></div><h3>"Hey Vocca" (optional)</h3><p>Hands-free wake phrase, off by default. Detection runs on your PC; nothing is sent until you speak a question.</p></article></div>
+<div class="cell" data-reveal style="--i:5"><article class="card" data-loop><div class="ico"><svg class="i-shield" viewBox="0 0 40 40" aria-hidden="true"><path class="f" d="M20 5l13 5v9c0 8-5 13-13 16C12 32 7 27 7 19v-9z" opacity=".55"/><path class="s" d="M20 5l13 5v9c0 8-5 13-13 16C12 32 7 27 7 19v-9z"/><path class="s chk" d="M14 20l4 4 8-9"/></svg></div><h3>You stay in charge</h3><p>Risky actions ask first, deletes go to the Recycle Bin, and secure windows such as password prompts are never touched.</p></article></div>
+</div></div></section>
+
+<section class="band" id="dictate"><div class="wrap split">
+<div class="demo" data-reveal="left" data-loop><div class="badge-wrap"><div class="pill sm" id="dictPill" data-s="listening" aria-hidden="true"></div></div>
+<div class="win" aria-hidden="true"><div class="tb"><i></i><i></i><i></i><span>Untitled - Notes</span></div><div class="body"><span id="typed"></span><span class="caret-i"></span></div></div>
+<p class="sr">Animated demo: spoken words are typed into a notes window.</p></div>
+<div data-reveal="right"><span class="eyebrow">Dictate anywhere</span><h2>Speak. It types.</h2>
+<p class="lead">Speak and your words are typed into any app. Optional clean-up styles and a Write mode for longer text.</p>
+<ul class="ticks" data-reveal-ticks>
+<li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Hold the Dictate key and talk</li>
+<li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Your words appear where your cursor is</li>
+<li style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Optional clean-up styles and Write mode</li>
+</ul></div>
 </div></section>
-<section><h2>Your own key, your own data</h2>
-<p>Vocca uses your own free Google Gemini key, which you paste once in Settings. It is stored encrypted on your PC. There is no Vocca account and no cloud copy of your notes. Read the <a href="privacy.html">Privacy Policy</a>.</p></section>
-<section id="pricing"><h2>Pricing</h2><div class="card"><div class="price">Rs 199 <small>one time, for life</small></div>
-<p>Try everything free for 3 days. Keep Vocca forever with a single payment: no subscription and nothing to renew. After you pay, your license code is emailed to you; paste it in Settings &gt; License. One code works on one PC.</p>
-<p class="note">Refund within 24 hours of purchase, no questions asked. See the <a href="refund.html">Refund Policy</a>.</p></div></section>
+
+<section id="privacy"><div class="wrap center">
+<div data-reveal><span class="eyebrow">Privacy</span><h2>Your own key, your own data</h2>
+<p class="lead">Vocca uses your own free Google Gemini key, which you paste once in Settings. It is stored encrypted on your PC. There is no Vocca account and no cloud copy of your notes.</p>
+<p><a class="arrow-link" href="privacy.html">Read the Privacy Policy <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p></div>
+<div class="pc-scene" data-loop data-reveal="scale" aria-hidden="true">
+<div class="pc"><span class="orbit-lbl">Your PC</span><div class="orbit"><i></i><i></i><i></i><i></i></div>
+<svg class="lock" viewBox="0 0 54 54"><rect class="f" x="12" y="24" width="30" height="22" rx="6"/><path class="s" d="M19 24v-6a8 8 0 0 1 16 0v6"/><circle cx="27" cy="34" r="3" fill="#2A2433"/></svg></div>
+<div class="link"><span>only when you speak</span><i></i></div>
+<div class="gem"><b>G</b><span>Google Gemini</span></div>
+</div>
+</div></section>
+
+<section class="band" id="pricing"><div class="wrap center">
+<div data-reveal><span class="eyebrow">Pricing</span><h2>One price. For life.</h2></div>
+<div class="price-card" data-reveal="scale" id="priceCard">
+<div class="vo-peek" data-vo="idle"></div>
+<div class="amount">Rs <span id="amt" data-to="199">199</span><small>one time, for life</small></div>
+<ul class="ticks" data-reveal-ticks>
+<li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Try everything free for 3 days</li>
+<li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>No subscription and nothing to renew</li>
+<li style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>License code emailed to you, paste it in Settings &gt; License</li>
+<li style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>One code works on one PC</li>
+</ul>
+<a class="btn mag dl" href="https://github.com/moiz7-dev/vocca-site/releases/download/v0.2.0/Vocca_0.2.0_x64-setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3.2l7.3-1v7H1zM9.3 2L19 .6V9H9.3zM1 10.1h7.3v6.9L1 16zM9.3 10.1H19v8.4l-9.7-1.4z"/></svg>Start free trial</a>
+<p class="note" style="margin-top:18px">Refund within 24 hours of purchase, no questions asked. See the <a href="refund.html">Refund Policy</a>.</p>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap center">
+<div data-reveal><span class="eyebrow">FAQ</span><h2>Good to know</h2></div>
+<div class="faq">
+<div data-reveal style="--i:0"><details><summary>Which Windows versions work?<i></i></summary><div class="ans"><p>Windows 10 and 11.</p></div></details></div>
+<div data-reveal style="--i:1"><details><summary>Is there a free trial?<i></i></summary><div class="ans"><p>Yes. Try everything free for 3 days, no card needed to start.</p></div></details></div>
+<div data-reveal style="--i:2"><details><summary>Do I need a Gemini key?<i></i></summary><div class="ans"><p>Yes, your own free Google Gemini key. You paste it once in Settings and it is stored encrypted on your PC.</p></div></details></div>
+<div data-reveal style="--i:3"><details><summary>How many PCs can I use one license on?<i></i></summary><div class="ans"><p>One code works on one PC.</p></div></details></div>
+<div data-reveal style="--i:4"><details><summary>Can I get a refund?<i></i></summary><div class="ans"><p>Yes, within 24 hours of purchase, no questions asked. See the <a href="refund.html">Refund Policy</a>.</p></div></details></div>
+</div></div></section>
+
+<section class="cta"><div class="wrap"><div class="cta-panel" data-reveal="scale">
+<span class="blob a"></span><span class="blob b"></span>
+<div class="vo-box" data-vo="idle" id="ctaVo" style="width:110px;height:110px;margin:0 auto"></div>
+<h2>Ready to talk to your PC?</h2>
+<p>Windows 10 and 11. Free 3-day trial, no card needed to start.</p>
+<div class="row"><a class="btn mag dl" href="https://github.com/moiz7-dev/vocca-site/releases/download/v0.2.0/Vocca_0.2.0_x64-setup.exe"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 3.2l7.3-1v7H1zM9.3 2L19 .6V9H9.3zM1 10.1h7.3v6.9L1 16zM9.3 10.1H19v8.4l-9.7-1.4z"/></svg>Download for Windows (13 MB)</a></div>
+</div></div></section>
 </main>
-<footer><div class="wrap"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refund.html">Refund Policy</a><a href="mailto:moizratlamwala78652@gmail.com">Contact</a>
-<p>&copy; 2026 Vocca. Payments are handled by Dodo Payments, our reseller and Merchant of Record.</p></div></footer></body></html>
+
+<footer class="site"><div class="wrap"><a class="brand" href="index.html"><img src="logo.png" alt="">Vocca</a>
+<div class="links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refund.html">Refund Policy</a><a href="mailto:moizratlamwala78652@gmail.com">Contact</a></div>
+<p>&copy; 2026 Vocca. Payments are handled by Dodo Payments, our reseller and Merchant of Record.</p></div></footer>
+<script src="app.js?v=6" defer></script>
+</body></html>
