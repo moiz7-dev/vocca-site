@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moiz7-dev.github.io/vocca-site/sitemap.xml
