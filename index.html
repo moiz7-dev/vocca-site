@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=10">
+<link rel="stylesheet" href="site.css?v=11">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vocca","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.0","description":"Say it or type it, and Vocca does it on your screen: it looks, clicks, types and checks its own work while you watch. Free for 3 days, then Rs 199 once.","url":"https://moiz7-dev.github.io/vocca-site/","image":"https://moiz7-dev.github.io/vocca-site/media/og.jpg","offers":{"@type":"Offer","price":"199","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an AI key?","acceptedAnswer":{"@type":"Answer","text":"For screen tasks and voice, yes: your own key from OpenAI, Claude, Gemini, Grok, OpenRouter, Groq, DeepSeek or Mistral, or a model on your PC. Quick commands such as “open notepad” work without one. Some providers have free plans."}},{"@type":"Question","name":"What does the AI see?","acceptedAnswer":{"@type":"Answer","text":"While a task runs, pictures of your screen go to the provider you chose, and to no one else. Password fields and private windows are blacked out, and you can limit it to the one app you are working in."}},{"@type":"Question","name":"Windows says “Windows protected your PC”. Why?","acceptedAnswer":{"@type":"Answer","text":"The installer is not code-signed yet, so Windows shows that box for it. Press More info, then Run anyway, and only for an installer downloaded from this site."}},{"@type":"Question","name":"Does it talk back?","acceptedAnswer":{"@type":"Answer","text":"No. You can talk to it, and it answers in writing."}},{"@type":"Question","name":"Can it get things wrong?","acceptedAnswer":{"@type":"Answer","text":"Yes, like any AI. That is why it works in plain sight, checks the screen again before saying done, counts down before sending or deleting, and stops when you press Esc twice."}},{"@type":"Question","name":"How many PCs can I use one code on?","acceptedAnswer":{"@type":"Answer","text":"One code works on one PC."}},{"@type":"Question","name":"Can I get my money back?","acceptedAnswer":{"@type":"Answer","text":"Yes, within 24 hours of buying, no questions asked."}}]}]</script>
 </head>
 <body>
@@ -50,6 +50,7 @@
 </section>
 
 <section class="say-it night" data-mood="work">
+  <canvas id="stage" aria-hidden="true"></canvas>
   <p class="big-words" id="words">Vocca looks at your screen, clicks, types, fills in forms and checks the result. Then it answers in writing. It never talks over you.</p>
   <p class="hing"><span class="bubble">dark mode on kar do</span> Type it in Hinglish if you like. That works too.</p>
 </section>
@@ -190,7 +191,7 @@
 <section class="end night" data-mood="happy">
   <h2>Go on. Ask it for something.</h2>
   <a class="btn honey big" href="https://github.com/moiz7-dev/vocca-site/releases/download/v1.0.0/Vocca_1.0.0_x64-setup.exe">Download for Windows</a>
-  <div class="giant" data-vo="calm" id="giant"></div>
+  <div class="giant" id="giant"><span data-vo="calm"></span></div>
   <footer><p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refund.html">Refund Policy</a><a href="mailto:moizratlamwala78652@gmail.com">Contact</a></p>
   <small>© 2026 Vocca. Payments are handled by Dodo Payments, our reseller and Merchant of Record. Vocca is an independent product, not affiliated with, endorsed by or sponsored by Microsoft, Google, OpenAI, Anthropic or any other company named here. Their names are trademarks of their owners.</small></footer>
 </section>
@@ -199,6 +200,6 @@
 <script src="lib/gsap.min.js" defer></script>
 <script src="lib/ScrollTrigger.min.js" defer></script>
 <script src="lib/lenis.min.js" defer></script>
-<script src="site.js?v=10" defer></script>
+<script src="site.js?v=11" defer></script>
 </body>
 </html>

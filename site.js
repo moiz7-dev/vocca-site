@@ -118,8 +118,41 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   /* 2. words light up as they are read */
   const words = $("#words");
   words.innerHTML = words.textContent.split(" ").map((w) => `<span>${w}</span>`).join(" ");
-  gsap.fromTo("#words span", { opacity: .16 }, { opacity: 1, stagger: .1, ease: "none", scrollTrigger: { trigger: words, start: "top 78%", end: "bottom 45%", scrub: .4 } });
-  gsap.from(".bubble", { scale: 0, transformOrigin: "0 100%", ease: "back.out(2)", duration: .7, scrollTrigger: { trigger: ".hing", start: "top 82%" } });
+  const spans = $$("#words span"), said = spans.map((w) => w.textContent.toLowerCase());
+  const cues = ["looks", "clicks", "types", "fills", "checks"].map((k) => said.findIndex((w) => w.startsWith(k))), answers = said.indexOf("answers");
+  let big, end3, lit = -1;
+  const read = gsap.timeline({ scrollTrigger: { trigger: ".say-it", start: "top top", end: "+=190%", pin: true, scrub: .4 }, onUpdate: follow })
+    .fromTo(spans, { opacity: .16 }, { opacity: 1, stagger: .1, duration: .1, ease: "none" })
+    .fromTo(".hing", { opacity: 0 }, { opacity: 1, duration: .2 })
+    .fromTo(".bubble", { scale: 0, transformOrigin: "0 100%" }, { scale: 1, duration: .3, ease: "back.out(2)" }, "<").to({}, { duration: .4 });
+  /* Vo reads along: it looks at the word that is lit, and each thing it can do comes out on its own word */
+  function follow() {
+    if (!big) return;
+    const n = Math.min(spans.length, Math.floor(read.time() / .1)), r = (spans[n] ?? $(".bubble")).getBoundingClientRect(), had = cues.filter((c) => lit >= c).length, has = cues.filter((c) => n >= c).length;
+    big.look(r.x + r.width / 2, r.y + r.height / 2);
+    if (n === lit) return;
+    lit = n; big.show(has); if (has > had) big.hop(4.5);
+    big.mood(n >= answers ? "happy" : n < cues[0] ? "calm" : n >= cues[1] && n < cues[4] ? "work" : "ask");
+  }
+  /* the 3D is fetched once the page itself is up, and the drawn Vo stays if it cannot run */
+  const deep = async () => {
+    try {
+      const { stage } = await import("./lib/vo3d.js?v=1");
+      $(".say-it").classList.add("deep");
+      big = await stage($("#stage"), { props: true });
+      gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, ease: "none", scrollTrigger: { trigger: ".say-it", start: "top 70%", end: "top top", scrub: true, onUpdate: (x) => big.enter(x.progress) } });
+      big.enter(0); follow();
+      await new Promise((ok) => setTimeout(ok, 400));
+      const g = $("#giant"), c = document.createElement("canvas"); g.append(c);
+      c.style.opacity = 0; end3 = await stage(c, { zoom: 1.02 }); c.style.opacity = 1; g.classList.add("deep");
+      ScrollTrigger.create({ trigger: g, start: "top bottom", end: "bottom bottom", scrub: true, onUpdate: (x) => end3.enter(.25 + x.progress * .75) });
+      end3.enter(.25);
+      addEventListener("pointermove", (e) => end3.look(e.clientX, e.clientY), { passive: true });
+      let calmDown; g.onclick = () => { end3.hop(8.5); end3.mood("happy"); clearTimeout(calmDown); calmDown = setTimeout(() => end3.mood("calm"), 1500); };
+    } catch (e) { if (!big) $(".say-it").classList.remove("deep"); console.info("3D is off:", e.message); }
+  };
+  const soon = () => (window.requestIdleCallback ?? ((f) => setTimeout(f, 300)))(deep, { timeout: 2500 });
+  document.readyState === "complete" ? soon() : addEventListener("load", soon);
 
   /* the film opens up to the edges of the window */
   $$(".film .screen").forEach((s) => gsap.fromTo(s, { scale: .74, borderRadius: 60 }, { scale: 1, borderRadius: 30, ease: "none", scrollTrigger: { trigger: s, start: "top 95%", end: "center 52%", scrub: .5 } }));
