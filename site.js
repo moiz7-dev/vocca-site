@@ -64,6 +64,24 @@ $$("video").forEach((v) => {
   if (calm) v.controls = true;
   else new IntersectionObserver(([x]) => { if (x.isIntersecting) { load(); v.play().catch(() => (v.controls = true)); } else v.pause(); }, { threshold: .35 }).observe(v);
 });
+/* the real recordings: one after the other, or the one that is picked */
+const take = $("#take"), takes = $$(".takes button"), told = {
+  book: take.getAttribute("aria-label"),
+  settings: "Screen recording: Vocca switches dark mode on and sounds off.",
+  show: "Screen recording: Vocca writes the steps for booking a check-up and numbers each place on the form.",
+};
+const showTake = (b) => {
+  const n = b.dataset.take;
+  takes.forEach((x) => x.setAttribute("aria-pressed", x === b));
+  take.poster = `media/real-${n}.jpg`; take.setAttribute("aria-label", told[n]);
+  take.src = `media/real-${n}${innerWidth < 900 ? "-720" : ""}.mp4`;
+  if (!calm) take.play().catch(() => {});
+};
+takes.forEach((b) => (b.onclick = () => showTake(b)));
+if (!calm) {
+  take.onended = () => showTake(takes[(takes.findIndex((b) => b.getAttribute("aria-pressed") === "true") + 1) % takes.length]);
+  take.ontimeupdate = () => ($("#take-bar").style.transform = `scaleX(${take.duration ? take.currentTime / take.duration : 0})`);
+}
 $("#code").onclick = async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText("VOCCALAUNCH100"); b.textContent = "Copied"; setTimeout(() => (b.textContent = "VOCCALAUNCH100"), 1200); } catch {} };
 const track = $("#track"), step = (d) => track.scrollBy({ left: d * 340, behavior: "smooth" });
 $("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
@@ -155,7 +173,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   document.readyState === "complete" ? soon() : addEventListener("load", soon);
 
   /* the film opens up to the edges of the window */
-  $$(".film .screen").forEach((s) => gsap.fromTo(s, { scale: .74, borderRadius: 60 }, { scale: 1, borderRadius: 30, ease: "none", scrollTrigger: { trigger: s, start: "top 95%", end: "center 52%", scrub: .5 } }));
+  $$(".film .screen, .real .screen").forEach((s) => gsap.fromTo(s, { scale: .74, borderRadius: 60 }, { scale: 1, borderRadius: 30, ease: "none", scrollTrigger: { trigger: s, start: "top 95%", end: "center 52%", scrub: .5 } }));
 
   /* 3. three ways, one pinned stage */
   const rows = $$(".row"), r1 = rows[0], r2 = rows[1], r3 = rows[2];

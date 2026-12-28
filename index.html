@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=11">
+<link rel="stylesheet" href="site.css?v=13">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vocca","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.0","description":"Say it or type it, and Vocca does it on your screen: it looks, clicks, types and checks its own work while you watch. Free for 3 days, then Rs 199 once.","url":"https://moiz7-dev.github.io/vocca-site/","image":"https://moiz7-dev.github.io/vocca-site/media/og.jpg","offers":{"@type":"Offer","price":"199","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an AI key?","acceptedAnswer":{"@type":"Answer","text":"For screen tasks and voice, yes: your own key from OpenAI, Claude, Gemini, Grok, OpenRouter, Groq, DeepSeek or Mistral, or a model on your PC. Quick commands such as “open notepad” work without one. Some providers have free plans."}},{"@type":"Question","name":"What does the AI see?","acceptedAnswer":{"@type":"Answer","text":"While a task runs, pictures of your screen go to the provider you chose, and to no one else. Password fields and private windows are blacked out, and you can limit it to the one app you are working in."}},{"@type":"Question","name":"Windows says “Windows protected your PC”. Why?","acceptedAnswer":{"@type":"Answer","text":"The installer is not code-signed yet, so Windows shows that box for it. Press More info, then Run anyway, and only for an installer downloaded from this site."}},{"@type":"Question","name":"Does it talk back?","acceptedAnswer":{"@type":"Answer","text":"No. You can talk to it, and it answers in writing."}},{"@type":"Question","name":"Can it get things wrong?","acceptedAnswer":{"@type":"Answer","text":"Yes, like any AI. That is why it works in plain sight, checks the screen again before saying done, counts down before sending or deleting, and stops when you press Esc twice."}},{"@type":"Question","name":"How many PCs can I use one code on?","acceptedAnswer":{"@type":"Answer","text":"One code works on one PC."}},{"@type":"Question","name":"Can I get my money back?","acceptedAnswer":{"@type":"Answer","text":"Yes, within 24 hours of buying, no questions asked."}}]}]</script>
 </head>
 <body>
@@ -90,6 +90,20 @@
       </div></div></div>
     </article>
   </div>
+</section>
+
+<section class="real night" id="real" data-mood="happy">
+  <div class="wrap">
+    <h2>Now the real thing</h2>
+    <p class="lead">Vocca 1.0 on a Windows PC, recorded as it worked. Pick one.</p>
+  </div>
+  <div class="takes" role="group" aria-label="Recordings">
+    <button aria-pressed="true" data-take="book">“Fill this in for Sam Rao, then send it”</button>
+    <button aria-pressed="false" data-take="settings">“Turn on dark mode and turn off sounds”</button>
+    <button aria-pressed="false" data-take="show">“Show me how to book a check-up here”</button>
+  </div>
+  <figure><div class="screen"><video id="take" class="auto" muted playsinline preload="none" poster="media/real-book.jpg" data-src="media/real-book.mp4" data-small="media/real-book-720.mp4" aria-label="Screen recording: Vocca fills in a dentist's form for Sam Rao, picks the day and the time, counts down for five seconds and sends it."></video><i id="take-bar" aria-hidden="true"></i></div>
+  <figcaption>Only the typing is sped up. The AI is OpenAI's, and the dentist is a page we made for this.</figcaption></figure>
 </section>
 
 <section class="voice" id="voice" data-mood="listening">
@@ -200,6 +214,6 @@
 <script src="lib/gsap.min.js" defer></script>
 <script src="lib/ScrollTrigger.min.js" defer></script>
 <script src="lib/lenis.min.js" defer></script>
-<script src="site.js?v=11" defer></script>
+<script src="site.js?v=12" defer></script>
 </body>
 </html>
