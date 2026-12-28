@@ -117,7 +117,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
     steps.forEach((s) => (s.textContent = info)); faces.forEach((f) => mood(f, face));
     sws.forEach((s) => s.classList.toggle("on", t >= 3.45));
     const r = sw.getBoundingClientRect(), l = day.getBoundingClientRect();
-    nite.style.setProperty("--cx", `${r.x + r.width / 2 - l.x}px`); nite.style.setProperty("--cy", `${r.y + r.height / 2 - l.y}px`);
+    nite.style.setProperty("--cx", `${r.x + r.width / 2 - l.x}px`); nite.style.setProperty("--cy", `${r.y + r.height / 2 - l.y}px`); ai?.pull(t / 1.5);
   } });
   hero.to(".hero .head", { y: () => -innerHeight * .5, opacity: 0, duration: 1 }, 0)
     .to(".hero .pc", { y: () => -(pc.offsetTop - Math.max(86, (innerHeight - pc.offsetHeight) / 2 - innerHeight * .03)), duration: 1 }, 0)
@@ -130,8 +130,35 @@ if (window.gsap && window.ScrollTrigger && !calm) {
     .to(fly, { opacity: 0, duration: .2 }, 4.7)
     .fromTo(".hero .after", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, 4.6)
     .to({}, { duration: .5 });
+  /* the AI logos: beside the headline when there is room, in a moving line under it when there is not; Vocca takes them in as the page scrolls */
+  let ai; const lay = { at: -1 }, sheet = $("#logos");
+  const L = [[.3, .02, .92], [.8, .3, .74], [.24, .52, 1.06], [.74, .8, .84]], R = [[.64, 0, .8], [.2, .24, .9], [.78, .42, 1.02], [.26, .68, .74], [.7, .94, .9]];
+  const wide = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width; };
+  const measure = () => {
+    const r = sheet.getBoundingClientRect(), v = voHome.getBoundingClientRect(), line = $(".day .ais").getBoundingClientRect(), y = gsap.getProperty(".day .head", "y");
+    const half = Math.max(...$$(".day h1 span, .day .hot").map(wide)) / 2 + 26;
+    Object.assign(lay, { home: [v.x + v.width / 2 - r.x, v.y + v.height / 2 - r.y], w: r.width, side: r.width / 2 - half, line: line.y - r.y + line.height / 2, top: $(".day h1").getBoundingClientRect().y - r.y - y, foot: pc.offsetTop + 60 });
+  };
+  const where = (now) => {
+    if (now !== lay.at) { lay.at = now; measure(); }
+    const { home, w, side, top, foot, line } = lay;
+    if (innerWidth <= 900) {
+      const gap = Math.max(74, w / 8.4), all = gap * 9;
+      return { home, spots: Array.from({ length: 9 }, (_, i) => { const x = (i * gap + now * 26) % all - gap; return [x, line, 54 * gsap.utils.clamp(.02, 1, Math.min(x + 20, w + 20 - x) / 60)]; }) };
+    }
+    const size = gsap.utils.clamp(46, 104, side * .32), put = (o, [u, h, k]) => [o + size * .5 + u * (side - size), top + size * .3 + h * (foot - top - size * .3), size * k];
+    return { home, spots: [L[0], R[0], L[1], R[1], L[2], R[2], L[3], R[3], R[4]].map((p) => put(L.includes(p) ? 0 : w - side, p)) };
+  };
+  const show = async () => {
+    try {
+      const { logos } = await import("./lib/vo3d.js?v=2");
+      ai = await logos(sheet, where); ai.pull(hero.time() / 1.5);
+      addEventListener("pointermove", (e) => ai.point(e.clientX, e.clientY), { passive: true });
+    } catch (e) { $(".hero").classList.add("flat"); console.info("3D is off:", e.message); }
+  };
+  document.readyState === "complete" ? show() : addEventListener("load", show);
   const rise = gsap.from(".day .pc .win, .day .pc .bar", { y: 40, opacity: 0, duration: .9, stagger: .12, ease: "back.out(1.4)", clearProps: "transform,opacity" });
-  gsap.from(".day .head > *", { y: 26, duration: .8, stagger: .08, ease: "power3.out", clearProps: "transform" });
+  gsap.from(".day .head > *", { y: 26, duration: .8, stagger: .08, ease: "power3.out", clearProps: "transform" }); gsap.from(".day .hot li", { scale: 0, transformOrigin: "0 100%", duration: .7, stagger: .14, delay: .25, ease: "back.out(2)", clearProps: "transform" });
 
   /* 2. words light up as they are read */
   const words = $("#words");
@@ -155,7 +182,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   /* the 3D is fetched once the page itself is up, and the drawn Vo stays if it cannot run */
   const deep = async () => {
     try {
-      const { stage } = await import("./lib/vo3d.js?v=1");
+      const { stage } = await import("./lib/vo3d.js?v=2");
       $(".say-it").classList.add("deep");
       big = await stage($("#stage"), { props: true });
       gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, ease: "none", scrollTrigger: { trigger: ".say-it", start: "top 70%", end: "top top", scrub: true, onUpdate: (x) => big.enter(x.progress) } });
@@ -215,7 +242,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   ScrollTrigger.create({ trigger: "#count-panel", start: "top 60%", once: true, onEnter: count });
 
   /* 6. names run with the scroll */
-  $$(".tr").forEach((tr) => { const one = tr.innerHTML; tr.innerHTML = one + one + one; const d = +tr.dataset.dir; gsap.fromTo(tr, { xPercent: d < 0 ? 0 : -45 }, { xPercent: d < 0 ? -45 : 0, ease: "none", scrollTrigger: { trigger: ".ai", start: "top bottom", end: "bottom top", scrub: .6 } }); });
+  $$(".tr").forEach((tr) => { const one = tr.innerHTML; tr.innerHTML = one.repeat(5); const d = +tr.dataset.dir; gsap.fromTo(tr, { xPercent: d < 0 ? 0 : -45 }, { xPercent: d < 0 ? -45 : 0, ease: "none", scrollTrigger: { trigger: ".ai", start: "top bottom", end: "bottom top", scrub: .6 } }); });
   const cents = { v: 0 };
   gsap.to(cents, { v: .06, duration: 1.2, ease: "power1.out", onUpdate: () => ($("#cents").textContent = cents.v.toFixed(2)), scrollTrigger: { trigger: ".money", start: "top 85%" } });
 

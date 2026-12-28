@@ -1,4 +1,4 @@
-// Source of lib/vo3d.js. Build: npx esbuild src/vo3d.js --bundle --minify --format=esm --legal-comments=eof --outfile=lib/vo3d.js (needs three@0.180.0).
+// Bundled into lib/vo3d.js, see 3d.js.
 // Vo in 3D: the app's own drawing (viewBox 42 x 42) given depth, plus the small things it works with.
 // Only what is on the screen is drawn. See stage() for what the page can ask of it.
 import * as T from "three";
@@ -23,7 +23,7 @@ const front = (x, y) => { let a = 0, b = 2; for (let i = 0; i < 26; i++) { const
 
 /* long work is cut up, so that the page keeps scrolling while it is done */
 let since = 0;
-const breathe = async () => { if (performance.now() - since > 7) { await new Promise((ok) => setTimeout(ok)); since = performance.now(); } };
+export const breathe = async () => { if (performance.now() - since > 7) { await new Promise((ok) => setTimeout(ok)); since = performance.now(); } };
 
 /** Surface nets over the field, then every point is pulled onto the surface: smooth from any side. */
 async function skin(n) {
@@ -115,7 +115,7 @@ const WIDE = [[-6.6, 0.75, 0.28], [-3.75, -0.65, 0.22], [3.65, -0.95, -0.24], [6
 const TIGHT = [[-2.65, 1.5, 0.28], [-2.65, -1.05, 0.22], [2.6, -1.15, -0.24], [2.6, 1.45, -0.26], [0.2, 2.62, 0]];
 
 /** Soft boxes for the reflections: no picture to download. */
-function studio(renderer) {
+export function studio(renderer) {
   const s = new T.Scene(), box = (c, i, w, h, x, y, z) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
   s.background = new T.Color("#8d7f96"); box("#fff4dc", 7, 9, 5, -3, 7, 5); box("#c9b0ff", 5, 3, 7, 9, 1, 1); box("#ffb089", 3, 5, 3, -8, -3, 2); box("#ffffff", 3, 8, 1.2, 0, 3, 9);
   const p = new T.PMREMGenerator(renderer), t = p.fromScene(s, 0.03).texture; p.dispose(); return t;
