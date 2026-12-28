@@ -136,7 +136,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   const wide = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width; };
   const measure = () => {
     const r = sheet.getBoundingClientRect(), v = voHome.getBoundingClientRect(), line = $(".day .ais").getBoundingClientRect(), y = gsap.getProperty(".day .head", "y");
-    const half = Math.max(...$$(".day h1 span, .day .hot").map(wide)) / 2 + 26;
+    const half = Math.max(...$$(".day h1 span").map(wide)) / 2 + 26;
     Object.assign(lay, { home: [v.x + v.width / 2 - r.x, v.y + v.height / 2 - r.y], w: r.width, side: r.width / 2 - half, line: line.y - r.y + line.height / 2, top: $(".day h1").getBoundingClientRect().y - r.y - y, foot: pc.offsetTop + 60 });
   };
   const where = (now) => {
@@ -146,7 +146,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
       const gap = Math.max(74, w / 8.4), all = gap * 9;
       return { home, spots: Array.from({ length: 9 }, (_, i) => { const x = (i * gap + now * 26) % all - gap; return [x, line, 54 * gsap.utils.clamp(.02, 1, Math.min(x + 20, w + 20 - x) / 60)]; }) };
     }
-    const size = gsap.utils.clamp(46, 104, side * .32), put = (o, [u, h, k]) => [o + size * .5 + u * (side - size), top + size * .3 + h * (foot - top - size * .3), size * k];
+    const size = gsap.utils.clamp(46, 104, Math.min(side * .32, (foot - top) * .25)), put = (o, [u, h, k]) => [o + size * .5 + u * (side - size), top + size * .3 + h * (foot - top - size * .3), size * k];
     return { home, spots: [L[0], R[0], L[1], R[1], L[2], R[2], L[3], R[3], R[4]].map((p) => put(L.includes(p) ? 0 : w - side, p)) };
   };
   const show = async () => {
@@ -158,7 +158,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   };
   document.readyState === "complete" ? show() : addEventListener("load", show);
   const rise = gsap.from(".day .pc .win, .day .pc .bar", { y: 40, opacity: 0, duration: .9, stagger: .12, ease: "back.out(1.4)", clearProps: "transform,opacity" });
-  gsap.from(".day .head > *", { y: 26, duration: .8, stagger: .08, ease: "power3.out", clearProps: "transform" }); gsap.fromTo(".day .hot li", { "--m": 0 }, { "--m": 1, duration: .7, stagger: .32, delay: .55, ease: "power2.inOut" });
+  gsap.from(".day .head > *", { y: 26, duration: .8, stagger: .08, ease: "power3.out", clearProps: "transform" });
 
   /* 2. words light up as they are read */
   const words = $("#words");

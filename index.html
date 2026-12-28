@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=16">
+<link rel="stylesheet" href="site.css?v=18">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vocca","operatingSystem":"Windows 10, Windows 11","applicationCategory":"UtilitiesApplication","softwareVersion":"1.0.0","description":"Choose your AI: any major provider or a local model. Vocca uses it to click, type and finish tasks on your Windows screen while you watch. Free for 3 days, then Rs 199 once.","url":"https://moiz7-dev.github.io/vocca-site/","image":"https://moiz7-dev.github.io/vocca-site/media/og.jpg","offers":{"@type":"Offer","price":"199","priceCurrency":"INR"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need an AI key?","acceptedAnswer":{"@type":"Answer","text":"For screen tasks and voice, yes: your own key from OpenAI, Claude, Gemini, Grok, OpenRouter, Groq, DeepSeek or Mistral, or a model on your PC. Quick commands such as “open notepad” work without one. Some providers have free plans."}},{"@type":"Question","name":"What does the AI see?","acceptedAnswer":{"@type":"Answer","text":"While a task runs, pictures of your screen go to the provider you chose, and to no one else. Password fields and private windows are blacked out, and you can limit it to the one app you are working in."}},{"@type":"Question","name":"Windows says “Windows protected your PC”. Why?","acceptedAnswer":{"@type":"Answer","text":"The installer is not code-signed yet, so Windows shows that box for it. Press More info, then Run anyway, and only for an installer downloaded from this site."}},{"@type":"Question","name":"Does it talk back?","acceptedAnswer":{"@type":"Answer","text":"No. You can talk to it, and it answers in writing."}},{"@type":"Question","name":"Can it get things wrong?","acceptedAnswer":{"@type":"Answer","text":"Yes, like any AI. That is why it works in plain sight, checks the screen again before saying done, counts down before sending or deleting, and stops when you press Esc twice."}},{"@type":"Question","name":"How many PCs can I use one code on?","acceptedAnswer":{"@type":"Answer","text":"One code works on one PC."}}]}]</script>
 </head>
 <body>
@@ -33,8 +33,7 @@
     <div class="layer day">
       <div class="head">
         <h1><span>Choose your AI.</span> <span>Vocca puts it to work.</span></h1>
-        <ul class="hot"><li>Any major AI provider</li><li>Low latency</li><li>Token efficient</li></ul>
-        <p>Bring your own key or run a local model. Vocca clicks, types and finishes tasks on your Windows screen.</p>
+        <p class="lede">Ask once. Sit back. It gets done.</p>
         <div class="ais" role="img" aria-label="Works with OpenAI, Claude, Gemini, Grok, DeepSeek, Mistral, Groq, OpenRouter and Ollama"><img src="media/ai/claude.svg" alt="" width="24" height="24"><img src="media/ai/openai.svg" alt="" width="24" height="24"><img src="media/ai/gemini.svg" alt="" width="24" height="24"><img class="k" src="media/ai/grok.svg" alt="" width="24" height="24"><img src="media/ai/deepseek.svg" alt="" width="24" height="24"><img src="media/ai/mistral.svg" alt="" width="24" height="24"><img src="media/ai/ollama.svg" alt="" width="24" height="24"><img class="r" src="media/ai/groq.svg" alt="" width="24" height="24"><img class="k" src="media/ai/openrouter.svg" alt="" width="24" height="24"></div>
         <div class="cta"><a class="btn dark big" href="https://github.com/moiz7-dev/vocca-site/releases/download/v1.0.0/Vocca_1.0.0_x64-setup.exe">Download for Windows</a><span>Free for 3 days. Then Rs 199, once.</span></div>
       </div>
@@ -217,6 +216,6 @@
 <script src="lib/gsap.min.js" defer></script>
 <script src="lib/ScrollTrigger.min.js" defer></script>
 <script src="lib/lenis.min.js" defer></script>
-<script src="site.js?v=14" defer></script>
+<script src="site.js?v=16" defer></script>
 </body>
 </html>
