@@ -158,7 +158,7 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   };
   document.readyState === "complete" ? show() : addEventListener("load", show);
   const rise = gsap.from(".day .pc .win, .day .pc .bar", { y: 40, opacity: 0, duration: .9, stagger: .12, ease: "back.out(1.4)", clearProps: "transform,opacity" });
-  gsap.from(".day .head > *", { y: 26, duration: .8, stagger: .08, ease: "power3.out", clearProps: "transform" }); gsap.from(".day .hot li", { scale: 0, transformOrigin: "0 100%", duration: .7, stagger: .14, delay: .25, ease: "back.out(2)", clearProps: "transform" });
+  gsap.from(".day .head > *", { y: 26, duration: .8, stagger: .08, ease: "power3.out", clearProps: "transform" }); gsap.fromTo(".day .hot li", { "--m": 0 }, { "--m": 1, duration: .7, stagger: .32, delay: .55, ease: "power2.inOut" });
 
   /* 2. words light up as they are read */
   const words = $("#words");
