@@ -10,7 +10,7 @@
 <link rel="icon" href="favicon.ico">
 <link rel="preload" href="fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/figtree-500.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=14">
+<link rel="stylesheet" href="site.css?v=20">
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to content</a>
@@ -19,10 +19,10 @@
   <nav id="links" aria-label="Sections">
     <a href="index.html#ways">What it does</a><a href="index.html#control">Control</a><a href="index.html#price">Price</a><a href="index.html#faq">Questions</a>
   </nav>
-  <a class="btn honey" href="https://github.com/moiz7-dev/vocca-site/releases/download/v1.0.0/Vocca_1.0.0_x64-setup.exe">Download</a>
+  <a class="btn honey" href="https://github.com/moiz7-dev/vocca-site/releases/download/v1.0.1/Vocca_1.0.1_x64-setup.exe">Download</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="links" aria-label="Menu"><i></i><i></i></button>
 </header>
-<main class="doc" id="main"><h1>Privacy Policy</h1><p class="upd">Last updated: 26 December 2026. For Vocca 1.0.</p>
+<main class="doc" id="main"><h1>Privacy Policy</h1><p class="upd">Last updated: 29 December 2026. For Vocca 1.0.1.</p>
 <p class="short"><strong>The short version:</strong> Vocca has no accounts and no servers of its own that see your screen, voice or files. Your notes and settings stay on your PC. What you ask, and pictures of your screen while Vocca works on a task, go to the AI provider you choose, using your own key.</p>
 
 <h2>What stays on your PC</h2><ul>
@@ -33,14 +33,15 @@
 
 <h2>What is sent, and to whom</h2><ul>
 <li><strong>The AI provider you choose</strong> (OpenAI by default; also Anthropic, Google, xAI, OpenRouter, Groq, DeepSeek, Mistral, a model on your own PC, or an address you set). Your request, your custom instructions, what you asked it to remember and the notes for the app in use.</li>
-<li><strong>Pictures of your screen</strong> go to that provider only while Vocca works on a task you asked for, after you have allowed screen access, and the bar says where they go while it happens. Pictures include what is on the screen then, with the names of buttons and boxes in the app being worked on. Password boxes, password managers, private browser windows, Windows password prompts and Vocca's own windows are painted black first. With "Share one app only" turned on, everything outside that app is black too.</li>
+<li><strong>Pictures of your screen</strong> go to that provider only while Vocca works on a task you asked for, after you have allowed screen access. Vocca asks before the first one and names the provider you use then; the AI providers page always shows which one it is. With a model on your own PC, the pictures stay on your PC. Pictures include what is on the screen then, with the names of buttons and boxes in the app being worked on. Password boxes, password managers, private browser windows, Windows password prompts and Vocca's own windows are painted black first. With "Share one app only" turned on, everything outside that app is black too.</li>
 <li><strong>Circle to ask and selected text.</strong> The area you circle, or the text you selected and asked about.</li>
 <li><strong>Safety check.</strong> Before some clicks, the words of that step and a small piece of the screen around it may be sent to OpenAI or Google (whichever you saved a key for) to judge whether it would send, delete or pay for something.</li>
-<li><strong>Your voice.</strong> While you talk or dictate, the audio goes to your provider's speech to text, or to another provider you saved a key for if yours cannot take audio. If no provider you saved a key for can take audio, the optional offline speech model, if you installed it, turns it into words on your PC. Vocca does not keep the audio. Dictated and written text is sent for clean-up only if you use those features.</li>
+<li><strong>Your voice.</strong> While you talk or dictate, the audio goes to your provider's speech to text, or to another provider you saved a key for if yours cannot take audio. If you use an Ollama model, or no provider you saved a key for can take audio, a speech model on your PC turns it into words there, once it has been downloaded. Vocca does not keep the audio. Dictated and written text is sent for clean-up only if you use those features.</li>
 <li><strong>Weather.</strong> If you ask about the weather, the city name goes to open-meteo.com.</li>
 <li><strong>Other apps you connect.</strong> An AI app such as Claude that you connect to Vocca can read and add your notes, to-dos and reminders. If you also allow it to ask for tasks, each task starts only after you press Allow on Vocca's card.</li>
 <li><strong>Dodo Payments.</strong> Payments are processed by Dodo Payments, our reseller and Merchant of Record. Dodo collects what it needs to take payment and email your license code, under its own privacy policy. We do not see your card details.</li>
 <li><strong>License check.</strong> When you activate a code, and when Vocca starts, it sends the license code and the generic device name "Vocca on Windows" to Dodo to confirm the code is valid. No PC name, user name or files are sent.</li>
+<li><strong>Speech model download.</strong> The offline speech model is downloaded from huggingface.co when you ask for it, or when you choose an Ollama model and no saved key can take audio. This sends nothing about you beyond a normal web request.</li>
 <li><strong>Update check.</strong> Vocca can check GitHub for a newer version. This sends nothing about you beyond a normal web request.</li></ul>
 <p>Each provider handles what it receives under its own terms and privacy policy. Some free plans let the provider use it to improve their products, so do not show or say private things on such a plan.</p>
 
@@ -53,6 +54,6 @@
 <h2>Contact</h2><p>Questions: <a href="mailto:moizratlamwala78652@gmail.com">moizratlamwala78652@gmail.com</a>.</p></main>
 <footer><p><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="refund.html">Refund Policy</a><a href="mailto:moizratlamwala78652@gmail.com">Contact</a></p>
   <small>© 2026 Vocca. Payments are handled by Dodo Payments, our reseller and Merchant of Record. Vocca is an independent product, not affiliated with, endorsed by or sponsored by Microsoft, Google, OpenAI, Anthropic or any other company named here. Their names are trademarks of their owners.</small></footer>
-<script src="site.js?v=12" defer></script>
+<script src="site.js?v=18" defer></script>
 </body>
 </html>
