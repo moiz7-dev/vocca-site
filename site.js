@@ -28,6 +28,21 @@ $("#wave").innerHTML = "<i></i>".repeat(innerWidth < 640 ? 34 : 64);
 
 
 /* ---- things to press ---- */
+/* the Windows box, to practise on */
+const ss = $("#ss");
+const box = (n, text, m) => { ss.dataset.step = n; $("#ss-said").textContent = text ?? ""; if (m) mood($(".ss2 [data-vo]"), m); };
+$("#ss-more").onclick = () => { box(1); $("#ss-run").focus({ preventScroll: true }); };
+$("#ss-run").onclick = () => { box(2, "That is all. The real installer opens now, and Windows does not ask again for this file.", "happy"); $("#ss-again").focus({ preventScroll: true }); };
+$("#ss-no").onclick = () => { box(2, "Closed, and nothing was started. You can open the installer again whenever you like.", "calm"); $("#ss-again").focus({ preventScroll: true }); };
+$("#ss-again").onclick = () => { box(0); $("#ss-more").focus({ preventScroll: true }); };
+$$("[data-copy]").forEach((b) => (b.onclick = () => navigator.clipboard.writeText($(`#${b.dataset.copy}`).textContent).then(() => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy"), 1600); }).catch(() => getSelection().selectAllChildren($(`#${b.dataset.copy}`)))));
+/* after a press on Download, a word about what Windows will ask */
+const got = $("#got");
+$$('a[href$="setup.exe"]').forEach((a) => a.addEventListener("click", () => { got.hidden = false; }));
+$("#got-x").onclick = () => { got.hidden = true; };
+$("a", got).onclick = () => { got.hidden = true; };
+
+
 
 const ring = $("#cring rect"), LINE = "Press “Send” in Mail: sends the message";
 let clock = 0, left = 5;
@@ -91,6 +106,10 @@ if (!calm) setInterval(() => { foc = foc > 1 ? foc - 1 : 1500; $("#foc").textCon
 const eyes = $("#giant .vo-eyes");
 if (!calm) addEventListener("pointermove", (e) => { const r = $("#giant").getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return; const x = e.clientX - r.x - r.width / 2, y = e.clientY - r.y - r.height / 2, d = Math.hypot(x, y) || 1, k = Math.min(1, d / 300); eyes.style.transform = `translate(${x / d * 3.4 * k}px,${y / d * 2.6 * k}px)`; }, { passive: true });
 
+/* the pictures of the films wait until someone comes near: the first screen goes first */
+const near = new IntersectionObserver((all) => all.forEach((x) => { if (!x.isIntersecting) return; near.unobserve(x.target); if (!x.target.getAttribute("poster")) x.target.poster = x.target.dataset.poster; }), { rootMargin: "150% 0px" });
+$$("[data-poster]").forEach((v) => near.observe(v));
+
 /* ---- scroll ---- */
 if (window.gsap && window.ScrollTrigger && !calm) {
   gsap.registerPlugin(ScrollTrigger);
@@ -106,18 +125,18 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   /* 1. hero: Vo turns on dark mode, for the page as well */
   const day = $(".day"), nite = day.cloneNode(true), ghost = day.cloneNode(true);
   nite.className = "layer nite"; ghost.className = "layer ghost";
-  for (const c of [nite, ghost]) { c.setAttribute("aria-hidden", "true"); c.inert = true; $$("[data-vo]", c).forEach((e) => (e.innerHTML = vo(e.dataset.vo))); $(".stick").append(c); }
+  for (const c of [nite, ghost]) { c.setAttribute("aria-hidden", "true"); c.inert = true; $(".run", c).replaceChildren(); $$("[data-vo]", c).forEach((e) => (e.innerHTML = vo(e.dataset.vo))); $(".stick").append(c); }
   const pc = $(".day .pc"), box = $(".day .pc .in"), sw = $(".day .target"), voHome = $(".day .bar [data-vo]"), fly = $(".ghost .flyer"), ASK = "Turn on dark mode";
   const at = (e) => { const a = e.getBoundingClientRect(), b = box.getBoundingClientRect(), em = parseFloat(getComputedStyle(box).fontSize) * (b.width / box.offsetWidth); return { x: (a.x + a.width / 2 - b.x) / em, y: (a.y + a.height / 2 - b.y) / em }; };
   const says = $$(".hero .say"), steps = $$(".hero .step"), sws = $$(".hero .target"), faces = $$(".hero .bar [data-vo]");
-  const hero = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".stick", start: "top top", end: "+=260%", pin: true, scrub: .5, invalidateOnRefresh: true }, onUpdate() {
+  const hero = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: ".stick", start: "top top", end: "+=260%", pin: true, pinSpacer: ".hero .pin" /* already in the page: a new one would start every CSS animation again */, scrub: .5, invalidateOnRefresh: true }, onUpdate() {
     const t = hero.time(), n = Math.round(gsap.utils.clamp(0, 1, (t - 1) / 1.1) * ASK.length);
     const [, line, info, face] = pick([[0, "", "", "calm"], [2.25, "Press “Dark mode”", "Step 1", "work"], [4.6, "Done", "1 step", "happy"]], t);
     says.forEach((s) => { s.textContent = line || ASK.slice(0, n) || "Talk or type"; s.classList.toggle("ph", !line && !n); });
     steps.forEach((s) => (s.textContent = info)); faces.forEach((f) => mood(f, face));
     sws.forEach((s) => s.classList.toggle("on", t >= 3.45));
     const r = sw.getBoundingClientRect(), l = day.getBoundingClientRect();
-    nite.style.setProperty("--cx", `${r.x + r.width / 2 - l.x}px`); nite.style.setProperty("--cy", `${r.y + r.height / 2 - l.y}px`); ai?.pull(t / 1.5);
+    nite.style.setProperty("--cx", `${r.x + r.width / 2 - l.x}px`); nite.style.setProperty("--cy", `${r.y + r.height / 2 - l.y}px`); pull(t / 1.5);
   } });
   hero.to(".hero .head", { y: () => -innerHeight * .5, opacity: 0, duration: 1 }, 0)
     .to(".hero .pc", { y: () => -(pc.offsetTop - Math.max(86, (innerHeight - pc.offsetHeight) / 2 - innerHeight * .03)), duration: 1 }, 0)
@@ -130,35 +149,31 @@ if (window.gsap && window.ScrollTrigger && !calm) {
     .to(fly, { opacity: 0, duration: .2 }, 4.7)
     .fromTo(".hero .after", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .4 }, 4.6)
     .to({}, { duration: .5 });
-  /* the AI logos: beside the headline when there is room, in a moving line under it when there is not; Vocca takes them in as the page scrolls */
-  let ai; const lay = { at: -1 }, sheet = $("#logos");
-  const L = [[.3, .02, .92], [.8, .3, .74], [.24, .52, 1.06], [.74, .8, .84]], R = [[.64, 0, .8], [.2, .24, .9], [.78, .42, 1.02], [.26, .68, .74], [.7, .94, .9]];
-  const wide = (e) => { const g = document.createRange(); g.selectNodeContents(e); return g.getBoundingClientRect().width; };
-  const measure = () => {
-    const r = sheet.getBoundingClientRect(), v = voHome.getBoundingClientRect(), line = $(".day .ais").getBoundingClientRect(), y = gsap.getProperty(".day .head", "y");
-    const half = Math.max(...$$(".day h1 span").map(wide)) / 2 + 26;
-    Object.assign(lay, { home: [v.x + v.width / 2 - r.x, v.y + v.height / 2 - r.y], w: r.width, side: r.width / 2 - half, line: line.y - r.y + line.height / 2, top: $(".day h1").getBoundingClientRect().y - r.y - y, foot: pc.offsetTop + 60 });
+  /* the AI logos: the page shows pictures of the tiles at once, and site.css says where. The 3D takes their places when it is ready; until then the pictures go into Vocca themselves */
+  let ai; const stick = $(".stick"), sheet = $("#logos"), tiles = $$(".tiles b"), run = $$(".day .run b"), gap = (v) => gsap.utils.clamp(0, 1, v);
+  const narrow = () => innerWidth <= 900, mid = (e, r) => { const b = e.getBoundingClientRect(); return [b.x + b.width / 2 - r.x, b.y + b.height / 2 - r.y]; };
+  const stands = (e) => [e.offsetLeft + e.offsetWidth / 2, e.offsetTop + e.offsetHeight / 2, e.offsetWidth];
+  const inView = (i, r) => { const a = mid(run[i], r); return a[0] > -60 && a[0] < r.width + 60 ? run[i] : run[i + 9]; };
+  const where = () => { const r = sheet.getBoundingClientRect(); return { home: mid(voHome, r), spots: tiles.map((e, i) => (narrow() ? [...mid(inView(i, r), r), 54] : stands(e))) }; };
+  const pull = (v) => {
+    if (ai) return ai.pull(v);
+    if (narrow()) return; // there they leave with the headline
+    const { home, spots } = where();
+    tiles.forEach((e, i) => { const x = gap(v * 1.75 - i * .085), b = x * x * (3 - 2 * x), [sx, sy] = spots[i]; e.style.transform = b ? `translate(${(home[0] - sx) * b}px,${(home[1] - sy) * b - Math.sin(b * Math.PI) * 60}px) rotate(${b * 70}deg) scale(${Math.min(1, (1 - b) * 1.25)})` : ""; });
   };
-  const where = (now) => {
-    if (now !== lay.at) { lay.at = now; measure(); }
-    const { home, w, side, top, foot, line } = lay;
-    if (innerWidth <= 900) {
-      const gap = Math.max(74, w / 8.4), all = gap * 9;
-      return { home, spots: Array.from({ length: 9 }, (_, i) => { const x = (i * gap + now * 26) % all - gap; return [x, line, 54 * gsap.utils.clamp(.02, 1, Math.min(x + 20, w + 20 - x) / 60)]; }) };
-    }
-    const size = gsap.utils.clamp(46, 104, Math.min(side * .32, (foot - top) * .25)), put = (o, [u, h, k]) => [o + size * .5 + u * (side - size), top + size * .3 + h * (foot - top - size * .3), size * k];
-    return { home, spots: [L[0], R[0], L[1], R[1], L[2], R[2], L[3], R[3], R[4]].map((p) => put(L.includes(p) ? 0 : w - side, p)) };
-  };
-  const show = async () => {
+  const net = navigator.connection, thin = net && (net.saveData || /2g/.test(net.effectiveType));
+  const wake = async () => {
+    if (thin) return; // the pictures stay: the page is whole without the 3D
     try {
-      const { logos } = await import("./lib/vo3d.js?v=2");
-      ai = await logos(sheet, where); ai.pull(hero.time() / 1.5);
+      const { logos } = await import("./lib/vo3d.js?v=3"), three = await logos(sheet, where), r = sheet.getBoundingClientRect();
+      stick.classList.add("hold"); await new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f))); // the pictures stand still before their places are read
+      three.pull(hero.time() / 1.5);
+      three.begin(tiles.map((e, i) => { const b = narrow() ? inView(i, r) : e; return mid(b.firstChild, r)[1] - mid(b, r)[1]; }));
+      ai = three; stick.classList.add("deep"); setTimeout(() => stick.classList.remove("hold"), 500); // nothing moves while one fades into the other
       addEventListener("pointermove", (e) => ai.point(e.clientX, e.clientY), { passive: true });
-    } catch (e) { $(".hero").classList.add("flat"); console.info("3D is off:", e.message); }
+    } catch (e) { console.info("3D is off:", e.message); }
   };
-  document.readyState === "complete" ? show() : addEventListener("load", show);
-  const rise = gsap.from(".day .pc .win, .day .pc .bar", { y: 40, opacity: 0, duration: .9, stagger: .12, ease: "back.out(1.4)", clearProps: "transform,opacity" });
-  gsap.from(".day .head > *", { y: 26, duration: .8, stagger: .08, ease: "power3.out", clearProps: "transform" });
+  (window.requestIdleCallback ?? ((f) => setTimeout(f, 100)))(wake, { timeout: 800 });
 
   /* 2. words light up as they are read */
   const words = $("#words");
@@ -181,8 +196,9 @@ if (window.gsap && window.ScrollTrigger && !calm) {
   }
   /* the 3D is fetched once the page itself is up, and the drawn Vo stays if it cannot run */
   const deep = async () => {
+    if (thin) return;
     try {
-      const { stage } = await import("./lib/vo3d.js?v=2");
+      const { stage } = await import("./lib/vo3d.js?v=3");
       $(".say-it").classList.add("deep");
       big = await stage($("#stage"), { props: true });
       gsap.fromTo({ v: 0 }, { v: 0 }, { v: 1, ease: "none", scrollTrigger: { trigger: ".say-it", start: "top 70%", end: "top top", scrub: true, onUpdate: (x) => big.enter(x.progress) } });
