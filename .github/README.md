@@ -201,6 +201,12 @@ It is free for 3 days, then Rs 199 plus tax, once. There is no subscription. You
 </details>
 
 <details>
+<summary><b>How do I get new versions?</b></summary>
+
+From 1.0.4 on, Vocca looks once a day, tells you when one is out and installs it when you press **Update now**. With 1.0.3 or older, download the [latest installer](https://github.com/moiz7-dev/vocca-site/releases/latest) one last time.
+</details>
+
+<details>
 <summary><b>Is Vocca open source?</b></summary>
 
 No. This page holds the downloads, the website and the place to report problems. Each release lists the installer, and the <a href="https://moiz7-dev.github.io/vocca-site/#windows-warning">website</a> shows how to check the file you downloaded.
