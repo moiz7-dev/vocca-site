@@ -1,0 +1,33 @@
+name: Something went wrong
+description: Report a bug in Vocca
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out API keys and private screenshots.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you ask for, what did Vocca do, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Vocca version
+      description: On the About page
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: Windows 11 25H2
+    validations:
+      required: true
+  - type: input
+    id: ai
+    attributes:
+      label: AI provider and model
+      placeholder: OpenAI, gpt-6-luna
