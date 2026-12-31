@@ -66,27 +66,26 @@
 
 Skydive came to Windows on 18 December 2026, inside the ChatGPT app. Vocca is for you if you want to choose the AI, pay once, or skip the ChatGPT plan.
 
-| | **Vocca** | OpenAI Skydive | Opensky |
-| --- | --- | --- | --- |
-| Open source | No | No | ✅ MIT |
-| Price | 3 days free, then Rs 199 once | Needs ChatGPT Pro or Business Premium | Free |
-| Works on | Windows 10 and 11 | Windows and macOS | Windows, macOS and Linux |
-| Choose your AI | ✅ OpenAI, Claude, Gemini, Grok and more | OpenAI models | ✅ ChatGPT, Gemini and more |
-| Local models | ✅ Ollama or your own server | Not listed | ✅ |
-| Built with | Rust, about 46 MB | Part of the ChatGPT app | Electron, about 190 MB |
-| Where you can use it | No region limit of its own | Pro plans: not in the EEA, UK or Switzerland | No region limit listed |
-| Shows you where to click | ✅ | ✅ | ✅ |
-| Pauses before sending or deleting | ✅ | ✅ | ✅ |
-| Limit it to one app | ✅ | Not listed | ✅ |
-| Hands-free wake phrase | ✅ | Not listed | ✅ |
-| Follows only your voice | ✅ | Not listed | Not listed |
-| Dictation into any app, with clean-up | ✅ | Not listed | Not listed |
-| Reminders, to-dos and focus timer | ✅ | Not listed | Not listed |
-| Clipboard history | ✅ | Not listed | Not listed |
-| Takes tasks from Claude over MCP | ✅ | Not listed | Not listed |
-| Signed installer | Not yet | ✅ | ✅ |
+| | **Vocca** | OpenAI Skydive |
+| --- | --- | --- |
+| Price | 3 days free, then Rs 199 once | Needs ChatGPT Pro or Business Premium |
+| Works on | Windows 10 and 11 | Windows and macOS |
+| Choose your AI | ✅ OpenAI, Claude, Gemini, Grok and more | OpenAI models |
+| Local models | ✅ Ollama or your own server | Not listed |
+| Built with | Rust, about 46 MB | Part of the ChatGPT app |
+| Where you can use it | No region limit of its own | Pro plans: not in the EEA, UK or Switzerland |
+| Shows you where to click | ✅ | ✅ |
+| Pauses before sending or deleting | ✅ | ✅ |
+| Limit it to one app | ✅ | Not listed |
+| Hands-free wake phrase | ✅ | Not listed |
+| Follows only your voice | ✅ | Not listed |
+| Dictation into any app, with clean-up | ✅ | Not listed |
+| Reminders, to-dos and focus timer | ✅ | Not listed |
+| Clipboard history | ✅ | Not listed |
+| Takes tasks from Claude over MCP | ✅ | Not listed |
+| Signed installer | Not yet | ✅ |
 
-<sub>Checked on 31 December 2026 in OpenAI's <a href="https://learn.chatgpt.com/docs/features/skydive">Skydive guide</a> and <a href="https://openai.com/index/meet-skydive/">announcement</a> and <a href="https://help.openai.com/articles/20001745">help page</a>, and in <a href="https://github.com/saadkamal/opensky">Opensky's</a> documentation. “Not listed” means we did not find it there. Something wrong or out of date? <a href="https://github.com/moiz7-dev/vocca-site/issues">Tell us</a> and we will fix it.</sub>
+<sub>Checked on 31 December 2026 in OpenAI's <a href="https://learn.chatgpt.com/docs/features/skydive">Skydive guide</a>, <a href="https://openai.com/index/meet-skydive/">announcement</a> and <a href="https://help.openai.com/articles/20001745">help page</a>. “Not listed” means we did not find it there. Something wrong or out of date? <a href="https://github.com/moiz7-dev/vocca-site/issues">Tell us</a> and we will fix it.</sub>
 
 ## Start in three steps
 
@@ -210,7 +209,7 @@ No. This page holds the downloads, the website and the place to report problems.
 <details>
 <summary><b>Does it run on macOS or Linux?</b></summary>
 
-No. Vocca is made for Windows. On a Mac or Linux, look at <a href="https://github.com/saadkamal/opensky">Opensky</a> or <a href="https://github.com/walidboulanouar/freefall">Freefall</a>.
+No. Vocca is made for Windows 10 and 11.
 </details>
 
 <details>
