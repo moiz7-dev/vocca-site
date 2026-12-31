@@ -1,0 +1,11 @@
+name: Idea
+description: Suggest something Vocca should do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: Describe the task, not only the feature. An example helps.
+    validations:
+      required: true
